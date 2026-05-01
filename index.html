@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Year | Powering Your Future</title>
+  <meta name="description" content="Discover modern, futuristic electronic gadgets at Light Year. Find your perfect tech with our smart quiz.">
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Glow Orbs Background -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-bolt"></i>
+      Light<span>Year</span>
+    </div>
+    <button class="menu-btn" id="menuBtn">
+      <i class="fa-solid fa-bars-staggered"></i>
+    </button>
+  </header>
+
+  <!-- Side Navigation -->
+  <div class="overlay" id="overlay"></div>
+  <nav class="side-nav" id="sideNav">
+    <button class="close-btn" id="closeBtn">&times;</button>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="#featured"><i class="fa-solid fa-compass"></i> Explore</a></li>
+      <li><a href="#quiz" onclick="startQuiz()"><i class="fa-solid fa-microchip"></i> Tech Quiz</a></li>
+      <li><a href="#"><i class="fa-solid fa-box"></i> My Orders</a></li>
+      <li><a href="#"><i class="fa-solid fa-heart"></i> Wishlist</a></li>
+      <li><a href="#" class="highlight"><i class="fa-solid fa-tag"></i> Sale</a></li>
+      <li><a href="#"><i class="fa-solid fa-user"></i> Profile</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <h1>Light Year Electronics</h1>
+    <p>Powering Your Future</p>
+    <a href="#quiz" class="btn-primary" onclick="startQuiz()">Start Your Tech Quiz <i class="fa-solid fa-arrow-right"></i></a>
+  </section>
+
+  <!-- Tech Quiz Section -->
+  <section class="quiz-section" id="quiz">
+    <div class="quiz-container">
+      
+      <!-- Step 1 -->
+      <div class="quiz-step active" id="step1">
+        <h2>What are you looking for?</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption('category', 'Mobile', 2)">
+            <i class="fa-solid fa-mobile-screen-button fa-2x"></i>
+            <p>Mobile</p>
+          </div>
+          <div class="option-card" onclick="selectOption('category', 'Laptop', 2)">
+            <i class="fa-solid fa-laptop fa-2x"></i>
+            <p>Laptop</p>
+          </div>
+          <div class="option-card" onclick="selectOption('category', 'Accessories', 2)">
+            <i class="fa-solid fa-headphones fa-2x"></i>
+            <p>Accessories</p>
+          </div>
+          <div class="option-card" onclick="selectOption('category', 'Smart Devices', 2)">
+            <i class="fa-solid fa-stopwatch fa-2x"></i>
+            <p>Smart Devices</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="quiz-step" id="step2">
+        <h2>Select your budget range</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption('budget', 'Low', 3)">
+            <i class="fa-solid fa-wallet fa-2x"></i>
+            <p>Standard</p>
+          </div>
+          <div class="option-card" onclick="selectOption('budget', 'Medium', 3)">
+            <i class="fa-solid fa-money-bill-wave fa-2x"></i>
+            <p>Performance</p>
+          </div>
+          <div class="option-card" onclick="selectOption('budget', 'Premium', 3)">
+            <i class="fa-solid fa-gem fa-2x"></i>
+            <p>Premium</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="quiz-step" id="step3">
+        <h2>What is your main usage?</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption('usage', 'Gaming', 4)">
+            <i class="fa-solid fa-gamepad fa-2x"></i>
+            <p>Gaming</p>
+          </div>
+          <div class="option-card" onclick="selectOption('usage', 'Work', 4)">
+            <i class="fa-solid fa-briefcase fa-2x"></i>
+            <p>Work</p>
+          </div>
+          <div class="option-card" onclick="selectOption('usage', 'Entertainment', 4)">
+            <i class="fa-solid fa-film fa-2x"></i>
+            <p>Entertainment</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="quiz-step" id="step4">
+        <h2>What is your top priority?</h2>
+        <div class="options-grid">
+          <div class="option-card" onclick="selectOption('priority', 'Battery', 'finish')">
+            <i class="fa-solid fa-battery-full fa-2x"></i>
+            <p>Battery Life</p>
+          </div>
+          <div class="option-card" onclick="selectOption('priority', 'Speed', 'finish')">
+            <i class="fa-solid fa-bolt fa-2x"></i>
+            <p>Processing Speed</p>
+          </div>
+          <div class="option-card" onclick="selectOption('priority', 'Camera', 'finish')">
+            <i class="fa-solid fa-camera fa-2x"></i>
+            <p>Camera/Display</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Step -->
+      <div class="quiz-step" id="stepLoading">
+        <h2>Analyzing your preferences...</h2>
+        <div style="font-size: 4rem; color: var(--neon-purple); margin: 40px 0;">
+          <i class="fa-solid fa-circle-notch fa-spin"></i>
+        </div>
+        <p>Finding the perfect tech for you.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Personalized Recommendations -->
+  <section class="products-section" id="recommendations">
+    <div class="section-header">
+      <h2 class="highlight">Recommended For You</h2>
+      <p>Based on your unique tech profile.</p>
+    </div>
+    <div class="products-grid" id="recommendedProducts">
+      <!-- Generated via JS -->
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <button class="btn-primary" onclick="resetQuiz()">Retake Quiz</button>
+    </div>
+  </section>
+
+  <!-- Featured Gadgets -->
+  <section class="products-section" id="featured">
+    <div class="section-header">
+      <h2>Featured <span class="highlight">Gadgets</span></h2>
+      <p>Experience the cutting edge of tomorrow, today.</p>
+    </div>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=2070&auto=format&fit=crop" alt="Quantum Book Pro">
+        </div>
+        <div class="product-info">
+          <h3>QuantumBook Pro</h3>
+          <ul class="features-list">
+            <li>Holographic Retinal Display</li>
+            <li>Quantum Core Processor</li>
+            <li>72-Hour Battery Life</li>
+          </ul>
+          <div class="product-footer">
+            <span class="price">$2,499</span>
+            <div class="actions">
+              <button class="icon-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+              <button class="btn-secondary">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=2080&auto=format&fit=crop" alt="NeonX Smartphone">
+        </div>
+        <div class="product-info">
+          <h3>NeonPhone X</h3>
+          <ul class="features-list">
+            <li>Bezel-less Glass Design</li>
+            <li>100x Space Zoom Camera</li>
+            <li>Instant Neural Charging</li>
+          </ul>
+          <div class="product-footer">
+            <span class="price">$1,199</span>
+            <div class="actions">
+              <button class="icon-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+              <button class="btn-secondary">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" style="border-color: var(--neon-purple); box-shadow: 0 0 15px rgba(176, 38, 255, 0.2);">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=1964&auto=format&fit=crop" alt="SonicWave Smart Watch">
+          <div style="position: absolute; top: 10px; right: 10px; background: var(--neon-purple); padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">LIMITED SALE</div>
+        </div>
+        <div class="product-info">
+          <h3>Aura Watch v2</h3>
+          <ul class="features-list">
+            <li>Holographic UI Projection</li>
+            <li>Bio-Metric Health Sync</li>
+            <li>Indestructible Casing</li>
+          </ul>
+          <div class="product-footer">
+            <span class="price">$399 <s style="font-size: 1rem; color: #888;">$599</s></span>
+            <div class="actions">
+              <button class="icon-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+              <button class="btn-secondary">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

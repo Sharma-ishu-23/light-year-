@@ -1,0 +1,520 @@
+/* 
+  Theme: Light Year Electronics
+  Colors: Deep Black (#000000), Neon Purple (#b026ff), Violet (#7209b7), Soft Lavender (#e0b1cb)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap');
+
+:root {
+  --bg-color: #050505;
+  --text-primary: #ffffff;
+  --text-secondary: #e0b1cb;
+  --neon-purple: #b026ff;
+  --dark-purple: #430c7a;
+  --violet: #7209b7;
+  --card-bg: rgba(20, 10, 30, 0.6);
+  --glow-shadow: 0 0 15px rgba(176, 38, 255, 0.5), 0 0 30px rgba(176, 38, 255, 0.3);
+  --glow-shadow-hover: 0 0 25px rgba(176, 38, 255, 0.8), 0 0 50px rgba(176, 38, 255, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(114, 9, 183, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(176, 38, 255, 0.1), transparent 25%);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Outfit', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Animations */
+@keyframes neonPulse {
+  0% { box-shadow: var(--glow-shadow); }
+  50% { box-shadow: var(--glow-shadow-hover); }
+  100% { box-shadow: var(--glow-shadow); }
+}
+
+@keyframes textGlow {
+  0% { text-shadow: 0 0 5px var(--neon-purple), 0 0 10px var(--neon-purple); }
+  50% { text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-purple), 0 0 30px var(--neon-purple); }
+  100% { text-shadow: 0 0 5px var(--neon-purple), 0 0 10px var(--neon-purple); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Header & Navigation */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(176, 38, 255, 0.2);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo span {
+  color: var(--neon-purple);
+  animation: textGlow 3s infinite alternate;
+}
+
+.menu-btn {
+  background: none;
+  border: none;
+  color: var(--neon-purple);
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Side Navigation Panel */
+.side-nav {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 300px;
+  height: 100vh;
+  background: rgba(10, 5, 15, 0.95);
+  backdrop-filter: blur(15px);
+  border-left: 1px solid var(--neon-purple);
+  z-index: 1000;
+  transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  padding: 40px 20px;
+  box-shadow: -5px 0 20px rgba(176, 38, 255, 0.2);
+}
+
+.side-nav.active {
+  right: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 2rem;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: var(--neon-purple);
+}
+
+.nav-links {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.nav-links a {
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: block;
+  font-family: 'Outfit', sans-serif;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  background: rgba(176, 38, 255, 0.1);
+  color: var(--neon-purple);
+  padding-left: 25px;
+  border-left: 4px solid var(--neon-purple);
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 999;
+  display: none;
+  backdrop-filter: blur(3px);
+}
+
+.overlay.active {
+  display: block;
+}
+
+/* Buttons */
+.btn-primary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--neon-purple);
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(176, 38, 255, 0.3);
+  font-family: 'Outfit', sans-serif;
+}
+
+.btn-primary:hover {
+  background: var(--neon-purple);
+  box-shadow: var(--glow-shadow-hover);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--dark-purple);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: var(--violet);
+}
+
+/* Intro / Hero Section */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(to right, #ffffff, var(--neon-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGlow 4s infinite alternate;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+/* Particles/Glow accents in hero */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.orb-1 {
+  width: 300px;
+  height: 300px;
+  background: var(--violet);
+  top: 20%;
+  left: 10%;
+  animation: float 6s infinite ease-in-out;
+}
+
+.orb-2 {
+  width: 400px;
+  height: 400px;
+  background: var(--neon-purple);
+  bottom: 10%;
+  right: 10%;
+  animation: float 8s infinite ease-in-out reverse;
+}
+
+/* Quiz Section */
+.quiz-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px;
+  background: linear-gradient(180deg, var(--bg-color) 0%, rgba(20, 10, 30, 0.8) 100%);
+}
+
+.quiz-container {
+  background: var(--card-bg);
+  border: 1px solid rgba(176, 38, 255, 0.3);
+  border-radius: 20px;
+  padding: 50px;
+  max-width: 800px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+}
+
+.quiz-step {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.quiz-step.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-step h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: var(--neon-purple);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.option-card {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 30px 20px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+}
+
+.option-card:hover, .option-card.selected {
+  border-color: var(--neon-purple);
+  box-shadow: inset 0 0 15px rgba(176, 38, 255, 0.2);
+  background: rgba(176, 38, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+/* Products Section */
+.products-section {
+  padding: 100px 5%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+}
+
+.highlight {
+  color: var(--neon-purple);
+  text-shadow: 0 0 10px rgba(176, 38, 255, 0.5);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.4s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  border-color: var(--neon-purple);
+  box-shadow: var(--glow-shadow);
+  transform: translateY(-10px);
+}
+
+.product-image {
+  width: 100%;
+  height: 250px;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  position: relative;
+  background: #000;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  opacity: 0.8;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.product-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.features-list {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+.features-list li {
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.features-list li::before {
+  content: '▸';
+  color: var(--neon-purple);
+  margin-right: 10px;
+}
+
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--neon-purple);
+  font-family: 'Outfit', sans-serif;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.icon-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(176, 38, 255, 0.2);
+  border-color: var(--neon-purple);
+  color: var(--neon-purple);
+}
+
+/* Recommendations Section */
+#recommendations {
+  display: none;
+  background: linear-gradient(0deg, var(--bg-color) 0%, rgba(20, 10, 30, 0.8) 100%);
+}
+
+#recommendations.active {
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+  .hero p {
+    font-size: 1.2rem;
+  }
+  .quiz-container {
+    padding: 30px 20px;
+  }
+  .quiz-step h2 {
+    font-size: 1.8rem;
+  }
+}
